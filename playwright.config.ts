@@ -47,8 +47,9 @@ export default defineConfig({
             timeout: 120_000,
         },
         {
+            // Both ports share a preview lock in Vite 8.4 because the root, config and mode match.
             command:
-                'pnpm run preview --host 127.0.0.1 --port 4174 --base /cesium-starter/ --strictPort',
+                'pnpm run preview --host 127.0.0.1 --port 4174 --base /cesium-starter/ --strictPort --bypass-lock',
             url: 'http://127.0.0.1:4174/cesium-starter/',
             reuseExistingServer: false,
             timeout: 120_000,
